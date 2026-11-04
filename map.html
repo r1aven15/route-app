@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Маршрут</title>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=e60a6693-9447-4ce2-9bde-548cbbe0a23d&lang=ru_RU" type="text/javascript"></script>
+    <style>
+        html, body, #map { width: 100%; height: 100%; padding: 0; margin: 0; }
+        .info-panel { position: absolute; top: 10px; left: 10px; z-index: 100; background: white; padding: 10px; border-radius: 8px; font-family: sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.3); max-height: 80vh; overflow-y: auto; }
+        .info-panel h3 { margin-top: 0; font-size: 16px; }
+        .info-panel p { margin: 5px 0; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <h3>Порядок объезда:</h3>
+        <p><b>1.</b> Россия, Красноярск, Норильская улица, 40</p><p><b>2.</b> Россия, Красноярск, Норильская улица, 40</p><p><b>3.</b> Россия, Красноярск, улица Шахтёров, 49Жс5</p><p><b>4.</b> Россия, Красноярск, улица Шахтёров, 49Жс8</p><p><b>5.</b> Россия, Красноярск, улица Дмитрия Мартынова, 8</p><p><b>6.</b> Россия, Красноярск, улица Шахтёров, 49Б/1</p><p><b>7.</b> Россия, Красноярск, улица Шахтёров, 51Ас5</p><p><b>8.</b> Россия, Красноярск, улица Шахтёров, 35/2с7</p><p><b>9.</b> Россия, Красноярск, улица Шахтёров, 38</p><p><b>10.</b> Россия, Красноярск, улица Шахтёров, 33</p><p><b>11.</b> Россия, Красноярск, улица Шахтёров, 35/1с6</p><p><b>12.</b> Россия, Красноярск, улица Шахтёров, 35/1с6</p><p><b>13.</b> Россия, Красноярск, улица Петра Ломако, 12</p><p><b>14.</b> Россия, Красноярск, Енисейский тракт</p><p><b>15.</b> Россия, Красноярск, Енисейский тракт</p>
+    </div>
+    <script type="text/javascript">
+        ymaps.ready(init);
+        function init() {
+            var myMap = new ymaps.Map("map", {
+                center: [56.057242, 92.705059],
+                zoom: 11,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            var points = [{ coords: [56.057242, 92.705059], name: '1. Россия, Красноярск, Норильская улица, 40' },{ coords: [56.057242, 92.705059], name: '2. Россия, Красноярск, Норильская улица, 40' },{ coords: [56.040123, 92.883923], name: '3. Россия, Красноярск, улица Шахтёров, 49Жс5' },{ coords: [56.040596, 92.885486], name: '4. Россия, Красноярск, улица Шахтёров, 49Жс8' },{ coords: [56.038906, 92.88492], name: '5. Россия, Красноярск, улица Дмитрия Мартынова, 8' },{ coords: [56.03866, 92.887336], name: '6. Россия, Красноярск, улица Шахтёров, 49Б/1' },{ coords: [56.039253, 92.889385], name: '7. Россия, Красноярск, улица Шахтёров, 51Ас5' },{ coords: [56.039555, 92.890166], name: '8. Россия, Красноярск, улица Шахтёров, 35/2с7' },{ coords: [56.038574, 92.89384], name: '9. Россия, Красноярск, улица Шахтёров, 38' },{ coords: [56.036281, 92.890031], name: '10. Россия, Красноярск, улица Шахтёров, 33' },{ coords: [56.037312, 92.888001], name: '11. Россия, Красноярск, улица Шахтёров, 35/1с6' },{ coords: [56.037312, 92.888001], name: '12. Россия, Красноярск, улица Шахтёров, 35/1с6' },{ coords: [56.053472, 92.890624], name: '13. Россия, Красноярск, улица Петра Ломако, 12' },{ coords: [56.094013, 92.932549], name: '14. Россия, Красноярск, Енисейский тракт' },{ coords: [56.094013, 92.932549], name: '15. Россия, Красноярск, Енисейский тракт' }];
+            var myRoute = new ymaps.multiRouter.MultiRoute({
+                referencePoints: points.map(p => p.coords),
+                params: {
+                    routingMode: "auto"
+                }
+            }, {
+                boundsAutoApply: true,
+                wayPointVisible: true,
+                routeActiveStrokeWidth: 6,
+                routeActiveStrokeColor: "#2c6bfa"
+            });
+
+            myMap.geoObjects.add(myRoute);
+
+            // Добавляем метки с номерами
+            points.forEach(function(p, i) {
+                var placemark = new ymaps.Placemark(p.coords, {
+                    iconContent: i + 1,
+                    balloonContent: p.name
+                }, {
+                    preset: 'islands#blueStretchyIcon'
+                });
+                myMap.geoObjects.add(placemark);
+            });
+        }
+    </script>
+</body>
+</html>
