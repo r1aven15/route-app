@@ -4,7 +4,9 @@ import math
 import sys
 import os
 
-YANDEX_API_KEY = "e60a6693-9447-4ce2-9bde-548cbbe0a23d"
+YANDEX_API_KEY = os.environ.get("YANDEX_API_KEY")
+if not YANDEX_API_KEY:
+    raise SystemExit("Set YANDEX_API_KEY in environment")
 
 def clean_address_ru(text_line):
     text_line = re.sub(r'[А-ЯЁ][а-яё]+\s+[А-ЯЁ]\.\s*[А-ЯЁ]\.\s*ИП', '', text_line)
